@@ -1,0 +1,33 @@
+# Publishes the version that latest.json tells about, so that the release does
+# not carry the name of a person.
+name: Publish
+
+on:
+  push:
+    branches: [develop]
+    paths: [latest.json]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create the release
+        shell: bash
+        run: |
+          gh api "repos/$GH_REPO/contents/latest.json?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > latest.json
+          version="$(jq -er '[.[].version] | unique | if length == 1 then .[0] else error("different versions") end' latest.json)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          {
+            jq -er '[.[]][0].notes.ja' latest.json
+            printf '\nアプリ（`.dmg`）は、ReelDeck を受け取った相手から受け取ってください。\n\n'
+            jq -er '[.[]][0].notes.en' latest.json
+            printf '\nPlease get the app (`.dmg`) from whoever gave you ReelDeck.\n'
+          } > notes.md
+          gh release create "v$version" latest.json --target "$GITHUB_SHA" --latest --title "ReelDeck $version" --notes-file notes.md
