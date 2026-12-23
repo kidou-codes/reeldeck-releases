@@ -1,0 +1,19 @@
+{
+  "macos-aarch64": {
+    "version": "0.1.0",
+    "date": "2026-12-24",
+    "insecure_up_to": null,
+    "notes": {
+      "ja": "最初の版です。",
+      "en": "The first version.",
+      "zh-Hans": "首个版本。",
+      "zh-Hant": "首個版本。",
+      "ko": "첫 번째 버전입니다.",
+      "fr": "La première version.",
+      "de": "Die erste Version.",
+      "it": "La prima versione.",
+      "vi": "Phiên bản đầu tiên.",
+      "th": "เวอร์ชันแรก"
+    }
+  }
+}
